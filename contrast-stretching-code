@@ -1,0 +1,39 @@
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+from google.colab import files
+from IPython.display import Image, display
+
+# Upload an image
+uploaded = files.upload()
+
+for fn in uploaded.keys():
+  # Read image
+  img = cv2.imread(fn, 0) # Read as grayscale
+
+  # Apply contrast stretching
+  # Define minimum and maximum pixel values
+  min_val = np.min(img)
+  max_val = np.max(img)
+
+  # Apply formula: Output_pixel = (Input_pixel - min_val) * (255 / (max_val - min_val))
+  stretched_img = 255 * (img - min_val) / (max_val - min_val)
+  stretched_img = np.uint8(stretched_img) # Convert to uint8
+
+  # Display original and stretched images
+  fig, axes = plt.subplots(1, 2, figsize=(10, 5))
+  axes[0].imshow(img, cmap='gray')
+  axes[0].set_title('Original Image')
+  axes[0].axis('off')
+
+  axes[1].imshow(stretched_img, cmap='gray')
+  axes[1].set_title('Contrast Stretched Image')
+  axes[1].axis('off')
+
+  plt.show()
+
+  # Display the stretched image
+  # Since matplotlib shows the image, an additional display might not be necessary
+  # but if you want to save and display as a file, you could do:
+  # cv2.imwrite('stretched_image.png', stretched_img)
+  # display(Image('stretched_image.png'))
